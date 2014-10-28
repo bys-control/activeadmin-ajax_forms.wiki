@@ -1,4 +1,3 @@
-
 Pasos para usarla
 
 * Referenciar a la gema en el Gemfile de la app host: 
@@ -21,7 +20,7 @@ gem 'ajax_forms', github: 'bys-control/activeadmin-ajax_forms'
 ```
 #!ruby
 
-  ajax_forms :quick_new_partial => 'item'
+  ajax_forms :quick_new_partial => 'item', :find_conditions=>{:m=>"or", :per=>30, :find_fields=>[:name_contains, :partner_name_contains]}
 ```
 donde "item" es el nombre del resource
 
