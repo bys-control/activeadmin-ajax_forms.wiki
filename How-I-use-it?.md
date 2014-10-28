@@ -24,6 +24,14 @@ gem 'ajax_forms', github: 'bys-control/activeadmin-ajax_forms'
 ```
 donde "item" es el nombre del resource
 
+* Si se le pasa un id, busca por id y retorna ese registro.
+* Si no se le pasan condiciones, devuelve aquellos que coincidan con el campo name del resource en cuestión
+* En caso de querer hacer la búsqueda con otras condiciones pasar un hash: 
+
+`:find_conditions=>{:m=>"or", :per=>30, :find_fields=>[:name_contains, :partner_name_contains]}`
+
+El hash con clave `:find_conditions` debe respetar las convenciones de búsqueda de [https://github.com/activerecord-hackery/ransack](Ransack)
+
 * Crear el partial con el form de la sig. manera:
 
 ```
