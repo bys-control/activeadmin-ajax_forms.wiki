@@ -50,5 +50,11 @@ El hash con clave `:find_conditions` debe respetar las convenciones de búsqueda
 
 <%= f.input :item_id, :label=>false, :as=>:string, :input_html=>{:class => "select2-autocomplete ajax input-sm", :data => {:multiple=>false, :source => find_admin_items_path, :modal=>quick_new_admin_items_path}} %>
 
+# custom find method:
+# add dependent condition:
+# - selectorId: value of this selector id is passed to parameters
+# - ransackFilter: filter strinc compatible with ransack gem. It will be applied with selectorId value when filter over select2 box
+<%= f.input :project_id, :as => :string, :input_html => {:class => "select2-autocomplete ajax", :data => {:multiple => false, :source => find_projects_admin_invoices_path, :modal => quick_new_admin_projects_path, :dependent=>{:selectorId=>"invoice_partner_id", :ransackFilter=>:partner_id_eq}}}, :wrapper_html => {:class => "col-md-4"} %>
+
 <%= end %>
 ```
