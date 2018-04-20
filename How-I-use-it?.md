@@ -2,25 +2,24 @@ Pasos para usarla
 
 * Referenciar a la gema en el Gemfile de la app host: 
 
-```
-#!ruby
-
+```ruby
 gem 'ajax_forms', github: 'bys-control/activeadmin-ajax_forms'
 ```
 * Agregar al active_admin.js.cofee de la app host:
 
-```
-#!ruby
-
+```ruby
 #= require ajax_forms/application
 ```
 
 * En los resource que se quieran usar agregar:
 
-```
-#!ruby
-
-  ajax_forms :quick_new_partial => 'item', :find_conditions=>{:m=>"or", :per=>30, :find_fields=>[:name_contains, :partner_name_contains]}
+```ruby
+ajax_forms :quick_new_partial => 'item',
+           :find_conditions=>{
+             :m=>"or",
+             :per=>30,
+             :find_fields=>[:name_contains, :partner_name_contains]
+           }
 ```
 donde "item" es el nombre del resource
 
@@ -34,8 +33,7 @@ El hash con clave `:find_conditions` debe respetar las convenciones de búsqueda
 
 * Crear el partial con el form de la sig. manera:
 
-```
-#!ruby
+```ruby
 
 <%= semantic_form_for [:admin, @item], remote: (defined? @remote) ? true : false, url: @form_url, :builder => FormtasticBootstrap::FormBuilder do |f| %>
 
