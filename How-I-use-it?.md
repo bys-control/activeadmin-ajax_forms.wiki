@@ -33,7 +33,7 @@ El hash con clave `:find_conditions` debe respetar las convenciones de búsqueda
 
 * Crear el partial con el form de la sig. manera:
 
-```ruby
+```erb
 
 <%= semantic_form_for [:admin, @item], remote: (defined? @remote) ? true : false, url: @form_url, :builder => FormtasticBootstrap::FormBuilder do |f| %>
 
@@ -46,13 +46,43 @@ El hash con clave `:find_conditions` debe respetar las convenciones de búsqueda
 #  - source: path a la función find donde se devuelve key y value a mostrar en el selector. @todo: modificar para que si no se pasa nada se tome la función por defecto de la gema. En caso contrario se puede sobreescribir por una propia
 #  - modal: path del controller que renderiza el partial en el modal fancybox
 
-<%= f.input :item_id, :label=>false, :as=>:string, :input_html=>{:class => "select2-autocomplete ajax input-sm", :data => {:multiple=>false, :source => find_admin_items_path, :modal=>quick_new_admin_items_path}} %>
+<%= 
+  f.input :item_id,
+          :label => false,
+          :as => :string,
+          :input_html => {
+            :class => "select2-autocomplete ajax input-sm",
+            :data => {
+              :multiple => false,
+              :source => find_admin_items_path,
+              :modal => quick_new_admin_items_path
+            }
+          }
+%>
 
 # custom find method:
 # add dependent condition:
 # - selectorId: value of this selector id is passed to parameters
 # - ransackFilter: filter strinc compatible with ransack gem. It will be applied with selectorId value when filter over select2 box
-<%= f.input :project_id, :as => :string, :input_html => {:class => "select2-autocomplete ajax", :data => {:multiple => false, :source => find_projects_admin_invoices_path, :modal => quick_new_admin_projects_path, :dependent=>{:selectorId=>"invoice_partner_id", :ransackFilter=>:partner_id_eq}}}, :wrapper_html => {:class => "col-md-4"} %>
+<%= 
+  f.input :project_id,
+          :as => :string,
+          :input_html => {
+            :class => "select2-autocomplete ajax",
+            :data => {
+              :multiple => false,
+              :source => find_projects_admin_invoices_path,
+              :modal => quick_new_admin_projects_path,
+              :dependent=>{
+                :selectorId=>"invoice_partner_id",
+                :ransackFilter=>:partner_id_eq
+              }
+            }
+          },
+          :wrapper_html => {
+            :class => "col-md-4"
+          }
+%>
 
 <%= end %>
 ```
